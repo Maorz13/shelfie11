@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
-import { LendBookDialog } from "@/components/lend-book-dialog"
 import { useLibrary } from "@/components/library-store"
 import { LoanStatusBadge } from "@/components/loan-status-badge"
 import { books, coverUrl, formatDate, initials, loanStatus, members } from "@/lib/library-data"
@@ -96,7 +95,6 @@ export function MembersView() {
               <Button variant="ghost" size="icon" asChild aria-label={`Email ${selected.name}`}>
                 <a href={`mailto:${selected.email}`}><MailIcon /></a>
               </Button>
-              <LendBookDialog key={selected.id} />
             </CardAction>
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
@@ -128,7 +126,7 @@ export function MembersView() {
               {past.length === 0 ? (
                 <p className="text-muted-foreground">No returned books yet.</p>
               ) : (
-                <div className="grid grid-cols-3 gap-4 sm:grid-cols-4">
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
                   {past.map((loan) => {
                     const book = books.find((b) => b.id === loan.bookId)!
                     const late = loan.returned! > loan.due
