@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { BookOpenIcon } from "lucide-react"
+import { BookOpenIcon, PlusIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -46,7 +46,14 @@ export function AppHeader() {
           })}
         </nav>
         <div className="ml-auto">
-          <LendBookDialog />
+          <LendBookDialog
+            trigger={
+              <Button variant="secondary">
+                <PlusIcon data-icon="inline-start" />
+                Lend a book
+              </Button>
+            }
+          />
         </div>
       </div>
     </header>

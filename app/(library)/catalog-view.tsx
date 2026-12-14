@@ -28,7 +28,7 @@ export function CatalogView() {
   const shown = books.filter(
     (b) =>
       (genre === "All" || b.genre === genre) &&
-      (!availableOnly || availableCopies(b.id) > 0) &&
+      (!(availableOnly || genre === "Non-fiction") || availableCopies(b.id) > 0) &&
       (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
   )
 
