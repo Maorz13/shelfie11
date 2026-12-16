@@ -78,7 +78,7 @@ export function CatalogView() {
           </EmptyHeader>
         </Empty>
       ) : (
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8">
+        <div className="grid grid-cols-3 gap-6">
           {shown.map((book) => {
             const free = availableCopies(book.id)
             const loans = activeLoans
